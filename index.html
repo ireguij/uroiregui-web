@@ -79,7 +79,37 @@ const DATOS_INICIALES = {
   "migraciones": {},
   "correo": "info@uroiregui.com",
   "linkedin": "https://www.linkedin.com/in/juanireguimd",
-  "instagram": "https://www.instagram.com/dr.iregui.urologo"
+  "instagram": "https://www.instagram.com/dr.iregui.urologo",
+  "paginas": [
+   {
+    "texto": "Inicio",
+    "url": "inicio"
+   },
+   {
+    "texto": "Especialidades",
+    "url": "especialidades"
+   },
+   {
+    "texto": "Pacientes",
+    "url": "pacientes"
+   },
+   {
+    "texto": "Guías",
+    "url": "guias"
+   },
+   {
+    "texto": "Trayectoria",
+    "url": "trayectoria"
+   },
+   {
+    "texto": "Blog",
+    "url": "blog"
+   },
+   {
+    "texto": "Agendar",
+    "url": "agendar"
+   }
+  ]
  },
  "secciones": [
   {
@@ -130,7 +160,8 @@ const DATOS_INICIALES = {
    "videoFondo": "hero.mp4",
    "videoBienvenida": "",
    "videoFondoMovil": "hero-movil.mp4",
-   "videoPoster": "hero-poster.jpg"
+   "videoPoster": "hero-poster.jpg",
+   "pagina": "inicio"
   },
   {
    "id": "credenciales",
@@ -182,7 +213,8 @@ const DATOS_INICIALES = {
      "enlace": "https://urobienestar.org",
      "boton": "urobienestar.org"
     }
-   ]
+   ],
+   "pagina": "inicio"
   },
   {
    "id": "sociedades",
@@ -235,7 +267,8 @@ const DATOS_INICIALES = {
      "enlace": "",
      "boton": ""
     }
-   ]
+   ],
+   "pagina": "inicio"
   },
   {
    "id": "especialidades",
@@ -292,7 +325,8 @@ const DATOS_INICIALES = {
      "texto": "Agendar valoración",
      "url": "#agendar"
     }
-   ]
+   ],
+   "pagina": "especialidades"
   },
   {
    "id": "anatomia",
@@ -349,7 +383,8 @@ const DATOS_INICIALES = {
    "simN": "Vejiga normal: se llena a baja presión. El deseo de orinar aumenta poco a poco. El vaciamiento es completo y la curva de flujo tiene forma de campana.",
    "simH": "Vejiga hiperactiva: durante el llenado aparecen contracciones involuntarias del detrusor. La persona siente urgencia y puede tener escapes antes de llegar al baño.",
    "simO": "Obstrucción (por ejemplo, crecimiento de la próstata o estrechez uretral): el detrusor debe hacer más fuerza. El flujo es bajo y prolongado, con forma de meseta, y puede quedar orina en la vejiga.",
-   "simD": "Detrusor hipoactivo: el músculo se contrae con poca fuerza. El flujo es débil e intermitente, la persona puja para orinar y queda orina en la vejiga."
+   "simD": "Detrusor hipoactivo: el músculo se contrae con poca fuerza. El flujo es débil e intermitente, la persona puja para orinar y queda orina en la vejiga.",
+   "pagina": "especialidades"
   },
   {
    "id": "resultados",
@@ -401,7 +436,8 @@ const DATOS_INICIALES = {
      "enlace": "",
      "boton": ""
     }
-   ]
+   ],
+   "pagina": "inicio"
   },
   {
    "id": "ruta",
@@ -454,7 +490,8 @@ const DATOS_INICIALES = {
      "enlace": "",
      "boton": ""
     }
-   ]
+   ],
+   "pagina": "inicio"
   },
   {
    "id": "proposito",
@@ -465,7 +502,8 @@ const DATOS_INICIALES = {
    "titulo": "La tecnología tiene sentido cuando humaniza la medicina.",
    "parrafo": "Detrás de cada estudio urodinámico y de cada cirugía reconstructiva hay una persona que quiere recuperar su tranquilidad y su autonomía. Uno el rigor de la epidemiología clínica con un trato cercano y honesto.",
    "items": [],
-   "imagen": ""
+   "imagen": "",
+   "pagina": "inicio"
   },
   {
    "id": "galeria",
@@ -480,7 +518,8 @@ const DATOS_INICIALES = {
    "t2": "Consulta",
    "g2": [],
    "t3": "Conferencias",
-   "g3": []
+   "g3": [],
+   "pagina": "inicio"
   },
   {
    "id": "trayectoria",
@@ -560,7 +599,8 @@ const DATOS_INICIALES = {
      "titulo": "Médico y especialista en Urología · Pontificia Universidad Javeriana",
      "texto": "Especialización en Urología: 2010–2014."
     }
-   ]
+   ],
+   "pagina": "trayectoria"
   },
   {
    "id": "academia",
@@ -1228,7 +1268,8 @@ const DATOS_INICIALES = {
      "url": ""
     }
    ],
-   "mostrar": "10"
+   "mostrar": "10",
+   "pagina": "trayectoria"
   },
   {
    "id": "pacientes",
@@ -1281,7 +1322,8 @@ const DATOS_INICIALES = {
      "boton": "Ver biblioteca"
     }
    ],
-   "continua": "no"
+   "continua": "no",
+   "pagina": "pacientes"
   },
   {
    "id": "escalas",
@@ -1294,7 +1336,8 @@ const DATOS_INICIALES = {
    "titulo": "IPSS · Síntomas urinarios",
    "parrafo": "Puntaje internacional de síntomas prostáticos. Mide la intensidad de los síntomas urinarios en hombres durante el último mes.",
    "instructivo": "## Qué mide\nSiete síntomas urinarios. Cuatro son de **vaciamiento** (chorro débil, intermitencia, esfuerzo y sensación de vaciamiento incompleto) y tres son de **llenado** (frecuencia, urgencia y nicturia). Una pregunta adicional mide la calidad de vida.\n## Cómo responder\n- Piense solo en el **último mes**.\n- Responda según lo que le pasa habitualmente, no en un día excepcional.\n- En las preguntas 1 a 6, «menos de 1 vez de cada 5» quiere decir que el síntoma aparece en menos de 1 de cada 5 veces que orina.\n- En la pregunta 7, cuente las veces que se levanta a orinar después de dormirse. No cuente la micción de la mañana al levantarse.\n- Tarda unos 3 minutos.\n## Cómo interpretar\n- **0 a 7:** síntomas leves.\n- **8 a 19:** síntomas moderados.\n- **20 a 35:** síntomas severos.\nEl puntaje no indica la causa. La misma cifra puede deberse a la próstata, a una estrechez uretral o a la vejiga. Por eso se complementa con la consulta y con otros estudios.",
-   "nota": "Sus respuestas no se guardan en ningún servidor: el cálculo ocurre en su dispositivo. Usted decide si envía el resultado."
+   "nota": "Sus respuestas no se guardan en ningún servidor: el cálculo ocurre en su dispositivo. Usted decide si envía el resultado.",
+   "pagina": "pacientes"
   },
   {
    "id": "escala-iciq",
@@ -1307,7 +1350,8 @@ const DATOS_INICIALES = {
    "titulo": "ICIQ-UI SF · Escapes de orina",
    "parrafo": "Cuestionario breve sobre la frecuencia, la cantidad y el impacto de los escapes de orina en las últimas 4 semanas.",
    "instructivo": "## Qué mide\nLa frecuencia de los escapes, la cantidad habitual y cuánto afectan su vida diaria. La última pregunta (cuándo ocurren) no suma puntos, pero orienta el tipo de incontinencia.\n## Cómo responder\n- Piense en las **últimas 4 semanas**.\n- En la cantidad, piense en lo que se le escapa **habitualmente**, use o no protección.\n- En la pregunta de impacto, 0 es «nada» y 10 es «muchísimo».\n- En «¿cuándo se le escapa?», marque todas las opciones que correspondan.\n## Cómo interpretar\nEl puntaje va de 0 a 21. Como orientación: **1 a 5** leve, **6 a 12** moderado, **13 a 18** severo y **19 a 21** muy severo.\n- Escapes al toser, estornudar o hacer ejercicio sugieren incontinencia **de esfuerzo**.\n- Escapes antes de llegar al baño sugieren incontinencia **de urgencia**.",
-   "nota": "Sus respuestas no se guardan en ningún servidor: el cálculo ocurre en su dispositivo. Usted decide si envía el resultado."
+   "nota": "Sus respuestas no se guardan en ningún servidor: el cálculo ocurre en su dispositivo. Usted decide si envía el resultado.",
+   "pagina": "pacientes"
   },
   {
    "id": "escala-oab",
@@ -1320,7 +1364,8 @@ const DATOS_INICIALES = {
    "titulo": "OAB-V8 · Molestias por urgencia y frecuencia",
    "parrafo": "Ocho preguntas sobre cuánto le molestan los síntomas de vejiga hiperactiva en las últimas 4 semanas.",
    "instructivo": "## Qué mide\nCuánto le **molestan** la frecuencia, la urgencia, la nicturia y los escapes por urgencia. No mide cuántas veces ocurren, sino la molestia que causan.\n## Cómo responder\n- Piense en las **últimas 4 semanas**.\n- Para cada síntoma, elija de 0 («nada») a 5 («muchísimo»).\n- Si no tiene el síntoma, elija 0.\n## Cómo interpretar\nEl puntaje va de 0 a 40. Un puntaje de **8 o más** sugiere vejiga hiperactiva y justifica una valoración. No es un diagnóstico.",
-   "nota": "Sus respuestas no se guardan en ningún servidor: el cálculo ocurre en su dispositivo. Usted decide si envía el resultado."
+   "nota": "Sus respuestas no se guardan en ningún servidor: el cálculo ocurre en su dispositivo. Usted decide si envía el resultado.",
+   "pagina": "pacientes"
   },
   {
    "id": "escala-shim",
@@ -1333,7 +1378,8 @@ const DATOS_INICIALES = {
    "titulo": "SHIM (IIEF-5) · Salud sexual masculina",
    "parrafo": "Cinco preguntas sobre la función eréctil en los últimos 6 meses. Ayuda a detectar y graduar la disfunción eréctil.",
    "instructivo": "## Qué mide\nLa confianza para lograr una erección, la firmeza suficiente para la penetración, la capacidad de mantenerla y la satisfacción con las relaciones sexuales.\n## Cómo responder\n- Piense en los **últimos 6 meses**.\n- Elija la opción que mejor describe lo que le pasa **habitualmente**.\n- Si no tuvo actividad sexual o no intentó tener relaciones, elija la opción **0**. En ese caso el puntaje es menos preciso.\n- Sus respuestas no se guardan en ningún servidor. Usted decide si envía el resultado.\n## Cómo interpretar\nEl puntaje va de 1 a 25. Como orientación:\n- **22 a 25:** sin disfunción eréctil.\n- **17 a 21:** disfunción eréctil leve.\n- **12 a 16:** leve a moderada.\n- **8 a 11:** moderada.\n- **1 a 7:** severa.\nLa disfunción eréctil puede ser una señal temprana de enfermedad cardiovascular, diabetes u otras condiciones. Consulte aunque el puntaje sea leve.",
-   "nota": "Las respuestas se calculan en su dispositivo y no se guardan. El cuestionario es orientativo y no reemplaza la valoración médica."
+   "nota": "Las respuestas se calculan en su dispositivo y no se guardan. El cuestionario es orientativo y no reemplaza la valoración médica.",
+   "pagina": "pacientes"
   },
   {
    "id": "diario",
@@ -1345,7 +1391,8 @@ const DATOS_INICIALES = {
    "titulo": "Diario miccional de 3 días",
    "parrafo": "Registre durante 3 días lo que orina, lo que bebe y los escapes. La página calcula el resumen. Los datos quedan solo en este dispositivo hasta que usted decida enviarlos.",
    "instructivo": "## Qué necesita\n- Un recipiente medidor graduado en mililitros (ml). Lo consigue en farmacias.\n- Su celular o computador con esta página abierta. Los datos se guardan en este navegador.\n## Cómo registrar\n- Haga el registro durante **3 días seguidos**. Pueden ser días no consecutivos si su médico lo indica.\n- **Cada día empieza cuando se levanta** por la mañana y termina cuando se levanta al día siguiente.\n- Indique la hora a la que se **acuesta** y a la que se **levanta**. Así la página separa las micciones del día y de la noche.\n- **Micción:** orine en el recipiente y anote el volumen en ml. Anote también la urgencia: 0 = ninguna, 1 = leve, 2 = moderada, 3 = intensa, 4 = escape por urgencia.\n- **Líquido:** anote todo lo que bebe, en ml. Una taza tiene unos 200 a 250 ml; un vaso, unos 250 ml.\n- **Escape:** anote cada escape de orina, su cantidad aproximada y qué hacía en ese momento (toser, caminar, camino al baño…).\n- Registre cada evento en el momento. No espere al final del día.\n## Al terminar\nRevise el resumen y pulse **Enviar por correo**. También puede descargar el archivo o imprimirlo para su consulta.",
-   "nota": "Los valores del resumen son orientativos. Su médico los interpreta junto con su historia clínica."
+   "nota": "Los valores del resumen son orientativos. Su médico los interpreta junto con su historia clínica.",
+   "pagina": "pacientes"
   },
   {
    "id": "guias",
@@ -1413,7 +1460,8 @@ const DATOS_INICIALES = {
      "contenido": "## Qué es\nEs la técnica de introducir una sonda delgada por la uretra para vaciar la vejiga y retirarla después. Se usa cuando la vejiga no se vacía bien por sí sola.\n## Materiales\n- Sondas del calibre indicado por su médico (de un solo uso).\n- Lubricante, si la sonda no viene lubricada.\n- Agua y jabón, o toallitas sin alcohol.\n- Un recipiente o el inodoro.\n## Pasos\n1. Lávese las manos con agua y jabón.\n2. Lave la zona genital.\n3. Lubrique la sonda si es necesario.\n4. Introduzca la sonda suavemente por la uretra hasta que salga la orina.\n5. Espere a que la orina deje de salir y retire la sonda despacio.\n6. Deseche la sonda y lávese las manos.\n## Frecuencia\nHágalo las veces al día que indique su médico, habitualmente cada 4 a 6 horas. Si su médico lo pide, anote el volumen obtenido en el diario miccional.\n## Consulte si\n- Siente resistencia y no puede pasar la sonda. **No la fuerce.**\n- Tiene fiebre, dolor o la orina sale con sangre abundante.\n## Importante\nEsta guía es educativa. Siga siempre las indicaciones que le den en su consulta. Si tiene fiebre, dolor que no mejora, sangrado abundante o no puede orinar, consulte por urgencias.",
      "url": ""
     }
-   ]
+   ],
+   "pagina": "guias"
   },
   {
    "id": "consentimientos",
@@ -1481,7 +1529,8 @@ const DATOS_INICIALES = {
      "contenido": "> Este documento es informativo. El consentimiento informado se firma en la institución donde se hace el procedimiento, después de hablar con su médico y resolver sus dudas.\n## Qué es\nEs un examen para ver el interior de la uretra y la vejiga con un instrumento que tiene una cámara. Puede ser flexible (en consultorio) o rígido (en quirófano).\n## Cómo se hace\n- Se usa gel anestésico local o anestesia, según el caso.\n- Dura entre 5 y 15 minutos si es solo diagnóstica.\n## Beneficios esperados\n- Diagnosticar la causa de sangre en la orina, de infecciones repetidas o de síntomas urinarios.\n- Hacer seguimiento de enfermedades de la vejiga.\n## Riesgos frecuentes\n- Ardor al orinar y orina rosada durante 24 a 48 horas.\n- Ganas frecuentes de orinar durante algunas horas.\n## Riesgos poco frecuentes pero importantes\n- Infección urinaria.\n- Lesión de la uretra o de la vejiga (rara).\n## Alternativas\n- Estudios de imagen y de orina, que dan información parcial y no reemplazan la visión directa.\n## Si decide no hacerlo\nPuede retrasarse el diagnóstico de una enfermedad de la vejiga o de la uretra.\n## Antes de firmar\n- Pregunte todo lo que no entienda.\n- Informe sus enfermedades, alergias y los medicamentos que toma, en especial anticoagulantes.\n- Puede retirar su consentimiento en cualquier momento antes del procedimiento.",
      "url": ""
     }
-   ]
+   ],
+   "pagina": "guias"
   },
   {
    "id": "preguntas",
@@ -1588,7 +1637,8 @@ const DATOS_INICIALES = {
      "titulo": "¿Puedo operarme si vivo en otra ciudad o en otro país?",
      "texto": "Sí. Hacemos la valoración inicial por teleconsulta, coordinamos la cirugía en Barranquilla y organizamos el seguimiento a distancia."
     }
-   ]
+   ],
+   "pagina": "guias"
   },
   {
    "id": "mitos",
@@ -1623,7 +1673,8 @@ const DATOS_INICIALES = {
      "mito": "El estudio urodinámico es muy doloroso.",
      "verdad": "Se usan catéteres muy finos y gel anestésico local. Es ambulatorio y, en general, bien tolerado."
     }
-   ]
+   ],
+   "pagina": "especialidades"
   },
   {
    "id": "datos",
@@ -1676,7 +1727,8 @@ const DATOS_INICIALES = {
      "enlace": "",
      "boton": ""
     }
-   ]
+   ],
+   "pagina": "especialidades"
   },
   {
    "id": "testimonios",
@@ -1687,7 +1739,8 @@ const DATOS_INICIALES = {
    "titulo": "Lo que cuentan nuestros pacientes",
    "parrafo": "Relatos compartidos de forma voluntaria y con autorización escrita. Protegemos la identidad de cada paciente.",
    "items": [],
-   "botones": []
+   "botones": [],
+   "pagina": "inicio"
   },
   {
    "id": "blog",
@@ -1750,7 +1803,8 @@ const DATOS_INICIALES = {
      "cuerpo": "Nuestro estudio, publicado en Neurourology and Urodynamics, aporta datos objetivos sobre el efecto de la postura en el vaciamiento.",
      "referencia": "Neurourology and Urodynamics (2026)."
     }
-   ]
+   ],
+   "pagina": "blog"
   },
   {
    "id": "videos",
@@ -1791,7 +1845,8 @@ const DATOS_INICIALES = {
      "url": "",
      "duracion": "03:20"
     }
-   ]
+   ],
+   "pagina": "blog"
   },
   {
    "id": "agendar",
@@ -1819,7 +1874,8 @@ const DATOS_INICIALES = {
     "Cálculos urinarios",
     "Segunda opinión / otro motivo"
    ],
-   "aviso": "Este formulario no guarda datos. El mensaje se abre en su WhatsApp y usted decide si lo envía. No escriba información clínica sensible."
+   "aviso": "Este formulario no guarda datos. El mensaje se abre en su WhatsApp y usted decide si lo envía. No escriba información clínica sensible.",
+   "pagina": "agendar"
   }
  ]
 };
@@ -2702,6 +2758,27 @@ html,body{overflow-x:clip}
 @media(max-width:700px){ .hv-btn{right:14px;bottom:auto;top:84px;width:34px;height:34px} }
 @media print{ .hv-btn{display:none!important} }
 
+/* ===== subpáginas ===== */
+.pagina{display:none} .pagina.on{display:block}
+.pagina.on{animation:pgIn .25s ease}
+@keyframes pgIn{from{opacity:.4}to{opacity:1}}
+#links a.activo{color:var(--pri);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.explorar{background:var(--tint);border-top:none}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
+.xcard{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:10px;background:#fff;color:var(--ink);position:relative;transition:transform .15s,box-shadow .15s}
+.xcard:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(12,32,59,.45)}
+.xcard span{font-weight:600;color:var(--pri)} .xcard small{font-size:.82rem;color:var(--soft);padding-right:24px}
+.xcard b{position:absolute;right:18px;top:18px;color:var(--acc)}
+.pnav{border-top:1px solid var(--line);padding:26px 0;background:#fff}
+.pnav .wrap{display:flex;justify-content:space-between;gap:16px}
+.pnav a{display:flex;flex-direction:column;gap:2px;max-width:48%} .pnav a:hover{text-decoration:none}
+.pnav small{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.pnav span{font-weight:600;color:var(--pri)} .pnav a:hover span{color:var(--acc)}
+.pn-next{text-align:right;margin-left:auto}
+@media(max-width:860px){ #links a.activo{box-shadow:none;color:var(--acc)} }
+@media(max-width:700px){ .xgrid{grid-template-columns:1fr 1fr;gap:10px} .xcard{padding:16px} .xcard small{display:none} .pnav{padding:20px 0} }
+@media print{ .pagina{display:block!important} .explorar,.pnav{display:none!important} }
+
 /* barra superior: evita que el nombre se cruce con el menú */
 .nav-in{gap:28px}.brand{flex-shrink:0}.links{gap:20px;min-width:0}.links a{font-size:.84rem}
 @media(max-width:1320px){ .links{gap:16px} .links a{font-size:.8rem} }
@@ -2860,6 +2937,12 @@ function migrar(o){
     if (!g.linkedin || /7057a1a9/.test(g.linkedin)) g.linkedin = DATOS_INICIALES.general.linkedin;
     g.migraciones.redes2 = true;
   }
+  if (!g.migraciones.paginas) {
+    if (!Array.isArray(g.paginas) || !g.paginas.length) g.paginas = clonar(DATOS_INICIALES.general.paginas);
+    (o.secciones||[]).forEach(s => { if (!s.pagina) s.pagina = PAGINA_DE[s.id] || "inicio"; });
+    g.migraciones.paginas = true;
+  }
+  (o.secciones||[]).forEach(s => { if (!s.pagina) s.pagina = PAGINA_DE[s.id] || (g.paginas && g.paginas[0] ? g.paginas[0].url : "inicio"); });
   if (!g.migraciones.shim) {
     o.secciones = o.secciones || [];
     if (!o.secciones.some(s => s.tipo === "escala" && s.instrumento === "shim")) {
@@ -3507,9 +3590,46 @@ window.heroVideoToggle = function(btn){
 // Si el teléfono bloqueó el arranque (p. ej., modo de bajo consumo), arranca con el primer toque o desplazamiento.
 ["touchstart","pointerdown","scroll","keydown"].forEach(ev => window.addEventListener(ev, function arranque(){
   if (RM.matches) return;
-  document.querySelectorAll(".hvid").forEach(v => { if (v.paused && v.dataset.pausado !== "1") { v.muted = true; v.play().catch(() => {}); } });
+  document.querySelectorAll(".hvid").forEach(v => { if (v.paused && v.dataset.pausado !== "1" && (!v.closest(".pagina") || v.closest(".pagina.on"))) { v.muted = true; v.play().catch(() => {}); } });
 }, { passive:true, once:true }));
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !RM.matches) document.querySelectorAll(".hvid").forEach(v => { if (v.paused && v.dataset.pausado !== "1") v.play().catch(() => {}); }); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !RM.matches) document.querySelectorAll(".hvid").forEach(v => { if (v.paused && v.dataset.pausado !== "1" && (!v.closest(".pagina") || v.closest(".pagina.on"))) v.play().catch(() => {}); }); });
+// ---------- subpáginas ----------
+const PAGINA_DE = {"inicio": "inicio", "credenciales": "inicio", "sociedades": "inicio", "resultados": "inicio", "ruta": "inicio", "proposito": "inicio", "galeria": "inicio", "testimonios": "inicio", "especialidades": "especialidades", "anatomia": "especialidades", "mitos": "especialidades", "datos": "especialidades", "pacientes": "pacientes", "escalas": "pacientes", "escala-iciq": "pacientes", "escala-oab": "pacientes", "escala-shim": "pacientes", "diario": "pacientes", "guias": "guias", "consentimientos": "guias", "preguntas": "guias", "trayectoria": "trayectoria", "academia": "trayectoria", "blog": "blog", "videos": "blog", "agendar": "agendar"};
+function paginas(){
+  const g = DATA.general || {}, arr = (g.paginas||[]).filter(p => p && p.url);
+  return arr.length ? arr : [{texto:"Inicio", url:"inicio"}];
+}
+let PAG_ACTUAL = null;
+function mostrarPagina(id, alInicio){
+  const pags = [...document.querySelectorAll(".pagina")]; if (!pags.length) return;
+  if (!pags.some(p => p.dataset.pag === id)) id = pags[0].dataset.pag;
+  const cambio = id !== PAG_ACTUAL;
+  pags.forEach(p => p.classList.toggle("on", p.dataset.pag === id));
+  document.querySelectorAll("#links a").forEach(a => a.classList.toggle("activo", a.dataset.pag === id));
+  PAG_ACTUAL = id;
+  const pg = pags.find(p => p.dataset.pag === id), v = document.querySelector(".hvid");
+  if (v) { if (pg && pg.contains(v)) { if (v.paused && v.dataset.pausado !== "1") { const pr = v.play(); if (pr && pr.catch) pr.catch(()=>{}); } } else v.pause(); }
+  if (cambio && alInicio) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  const t = pg && pg.querySelector("h1, h2"); if (cambio) document.title = (id === pags[0].dataset.pag ? "" : ((paginas().find(p=>p.url===id)||{}).texto + " · ")) + "Juan David Iregui Parra, MD, MSc";
+}
+function paginaDeSeccion(secId){
+  const el = document.getElementById(secId); const pg = el && el.closest(".pagina");
+  return pg ? pg.dataset.pag : null;
+}
+function enrutar(inicial){
+  const hsh = decodeURIComponent(location.hash || "");
+  let m;
+  if ((m = hsh.match(/^#\/([\w-]+)/))) { mostrarPagina(m[1], !inicial); return; }
+  if (/^#(perfil|division|blog|doc)-/.test(hsh)) { if (!PAG_ACTUAL) mostrarPagina(null); return; }
+  if (hsh.length > 1) {
+    const id = hsh.slice(1), pg = paginaDeSeccion(id);
+    if (pg) { mostrarPagina(pg, false); const el = document.getElementById(id); if (el) setTimeout(() => el.scrollIntoView({ block:"start" }), inicial ? 50 : 0); return; }
+  }
+  if (!PAG_ACTUAL || inicial) mostrarPagina(PAG_ACTUAL);
+}
+window.addEventListener("hashchange", () => enrutar(false));
+// un enlace al mismo destino actual no dispara "hashchange": se enruta igual
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); enrutar(false); } });
 const RENDER = {
   hero(s){
     const img = rf(s.imagen), modo = s.fotoModo || "fondo";
@@ -3835,9 +3955,10 @@ function render(){
   const logo = rf(g.logo) || "logo.png";
   document.getElementById("brand").innerHTML = (logo ? `<img src="${esc(logo)}" alt="">` : "") + `<span>${esc(g.nombre)}</span>`;
   const vis = (DATA.secciones||[]).filter(s => s.visible !== false);
-  document.getElementById("links").innerHTML = vis.filter(s=>s.menu).map(s=>`<a href="#${esc(s.id)}">${esc(s.menu)}</a>`).join("");
+  const PAGS = paginas();
+  document.getElementById("links").innerHTML = PAGS.map(p=>`<a href="#/${esc(p.url)}" data-pag="${esc(p.url)}">${esc(p.texto)}</a>`).join("");
   let n = 0, alt = false;
-  document.getElementById("main").innerHTML = vis.map(s => {
+  const secHtml = s => {
     const fn = RENDER[s.tipo]; if (!fn) return "";
     if (s.tipo === "hero") {
       const img = rf(s.imagen), fondo = img && !rf(s.retrato) && (s.fotoModo || "fondo") === "fondo";
@@ -3850,6 +3971,21 @@ function render(){
     if (s.continua === "si" && n > 0) return `<section class="sec cont ${alt?"":"alt"}" id="${esc(s.id)}"><div class="wrap">${fn(s,0)}</div></section>`;
     n++; alt = !alt;
     return `<section class="sec ${alt?"":"alt"}" id="${esc(s.id)}"><div class="wrap">${fn(s,n)}</div></section>`;
+  };
+  const porPag = {}; PAGS.forEach(p => porPag[p.url] = []);
+  vis.forEach(s => { const k = porPag[s.pagina] ? s.pagina : PAGS[0].url; porPag[k].push(s); });
+  const conCont = PAGS.filter(p => porPag[p.url].some(s => !seccionVacia(s)));
+  document.getElementById("main").innerHTML = conCont.map((p, i) => {
+    n = 0; alt = false;
+    const cuerpo = porPag[p.url].map(secHtml).join("");
+    const prev = conCont[i-1], next = conCont[i+1];
+    const explorar = i === 0 && conCont.length > 1 ? `<section class="sec explorar"><div class="wrap"><div class="sh"><span class="bar"></span><span class="eb">Explore el sitio</span></div>
+      <div class="xgrid">${conCont.slice(1).map(q => { const f = porPag[q.url].find(s => !seccionVacia(s)) || {};
+        return `<a class="xcard" href="#/${esc(q.url)}"><span>${esc(q.texto)}</span><small>${esc(f.titulo||"")}</small><b>→</b></a>`; }).join("")}</div></div></section>` : "";
+    const pnav = (prev || next) ? `<nav class="pnav no-print" aria-label="Páginas"><div class="wrap">
+      ${prev?`<a href="#/${esc(prev.url)}" class="pn-prev"><small>Anterior</small><span>← ${esc(prev.texto)}</span></a>`:"<span></span>"}
+      ${next?`<a href="#/${esc(next.url)}" class="pn-next"><small>Siguiente</small><span>${esc(next.texto)} →</span></a>`:"<span></span>"}</div></nav>` : "";
+    return `<div class="pagina" data-pag="${esc(p.url)}">${cuerpo}${explorar}${pnav}</div>`;
   }).join("");
   document.getElementById("pie").textContent = [g.pie, g.ciudad].filter(Boolean).join(" · ");
   document.getElementById("faviso").textContent = g.aviso || "";
@@ -3860,6 +3996,7 @@ function render(){
   document.getElementById("flinks").innerHTML = (g.enlaces||[]).map(l=>`<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.texto)} ↗</a>`).join("");
   document.querySelectorAll(".agf").forEach(f => agendaUpd(f));
   simInit(); dmInit(); heroVideoInit();
+  enrutar(true);
   fichaDesdeHash();
 }
 
@@ -3982,7 +4119,7 @@ function pintarLista(){
     ${draft.secciones.map((s,i)=>`<div class="srow ${sel===s.id?"sel":""} ${s.visible===false?"off":""}" draggable="true"
         ondragstart="arrIni(event,${i})" ondragover="arrSobre(event,this)" ondragleave="this.classList.remove('drag-over')" ondrop="arrSoltar(event,${i})" onclick="elegir('${s.id}')">
       <span class="grip" title="Arrastrar">⋮⋮</span>
-      <div class="nm">${esc(s.titulo||"(sin título)")}<span class="tp">${esc((TIPOS[s.tipo]||{}).nombre||s.tipo)}${s.visible===false?" · oculta":""}</span></div>
+      <div class="nm">${esc(s.titulo||"(sin título)")}<span class="tp">${esc(((draft.general.paginas||[]).find(p=>p.url===s.pagina)||{}).texto||"")} · ${esc((TIPOS[s.tipo]||{}).nombre||s.tipo)}${s.visible===false?" · oculta":""}</span></div>
       <button class="ib" title="Subir" onclick="event.stopPropagation();mover(${i},-1)">↑</button>
       <button class="ib" title="Bajar" onclick="event.stopPropagation();mover(${i},1)">↓</button>
       <button class="ib" title="Duplicar" onclick="event.stopPropagation();duplicar(${i})">⧉</button>
@@ -4079,6 +4216,8 @@ function pintarEditor(){
       ${cText("general.pie","Texto del pie de página",g.pie)}
       ${cArea("general.aviso","Aviso legal del pie",g.aviso)}
       ${cLinks("general.enlaces","Enlaces del pie (Texto | URL, uno por línea)",g.enlaces)}
+      <div class="sep">Páginas del sitio</div>
+      ${cLinks("general.paginas","Páginas, en orden (Nombre | identificador). El identificador no debe cambiar si ya hay secciones asignadas.",g.paginas)}
       <div class="sep">Redes sociales</div>
       <div class="grid2">${cText("general.linkedin","LinkedIn (dirección completa)",g.linkedin)}${cText("general.instagram","Instagram (dirección completa)",g.instagram)}</div>
       <div class="sep">Citas</div>
@@ -4089,9 +4228,10 @@ function pintarEditor(){
   const i = draft.secciones.findIndex(s => s.id === sel);
   if (i < 0) { sel = "general"; return pintarEditor(); }
   const s = draft.secciones[i], T = TIPOS[s.tipo], base = "secciones." + i;
+  try { const pg = paginaDeSeccion(s.id); if (pg) mostrarPagina(pg, false); } catch(_) {}
   E.innerHTML = `<h3 style="color:var(--pri);font-weight:600;margin-bottom:4px">${esc(T.nombre)}</h3>
     <div class="hint" style="margin-bottom:14px">Ordena, duplica, oculta o elimina la sección desde la lista de la izquierda.</div>
-    ${cText(base + ".menu", "Nombre en el menú superior", s.menu, "Déjalo vacío si la sección no va en el menú.")}
+<div class="fld"><label>Página donde aparece</label><select onchange="upd('${base}.pagina',this.value);pintarLista()">${(draft.general.paginas||[]).map(p=>`<option value="${esc(p.url)}" ${(s.pagina||"inicio")===p.url?"selected":""}>${esc(p.texto)}</option>`).join("")}</select><div class="hint">El menú superior muestra las páginas. Cambie su nombre u orden en Ajustes.</div></div>
     ${T.campos.map(c => campo(base, s, c)).join("")}`;
 }
 window.usarPaleta = n => { draft.general.paleta = clonar(PALETAS[n]); aplicarPaleta(draft.general.paleta); pintarEditor(); };
