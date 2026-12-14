@@ -2624,6 +2624,71 @@ footer{padding:56px 0 40px}
 .links{flex-wrap:nowrap;overflow:hidden}
 @media(max-width:1100px) and (min-width:861px){ .links{gap:12px} .links a{font-size:.76rem} .nav-soc a{width:30px;height:30px} }
 
+/* ================= CELULAR ================= */
+html,body{overflow-x:clip}
+.seg label{position:relative}
+.fab-wa{display:none}
+@media(max-width:700px){
+  body{font-size:15px}
+  .wrap{padding:0 20px}
+  .sec{padding:56px 0}
+  .sec.cont{padding-top:8px}
+  h2{font-size:1.55rem;margin-bottom:12px}
+  .lead{font-size:.98rem}
+  .hero h1{font-size:2rem}
+  .hero.hero-foto{min-height:auto;padding:96px 0 40px}
+  .hero .lead{font-size:1rem;margin-top:16px}
+  .hero-img.ret:not(.inl){width:min(70vw,240px)!important;justify-self:center;margin-top:8px}
+  .hero .stats{margin-top:36px;grid-template-columns:1fr 1fr}
+  .hero .stat:nth-child(3){border-left:none;padding-left:0}
+  .hero .stat b{font-size:1.25rem}
+  .btns{gap:14px;margin-top:24px}
+  .btn{padding:12px 20px}
+  /* formularios: 16 px evita que el iPhone haga zoom al tocar un campo */
+  input,select,textarea,.iqrow select,.fld2 select,.fld2 input{font-size:16px!important}
+  .iqrow.multi .iqm{grid-column:1/-1;padding-left:42px}
+  .iqrow{gap:8px 10px}
+  .ipss-out{padding:20px}
+  /* pestañas deslizables en una sola línea */
+  .tablist{flex-wrap:nowrap;overflow-x:auto;gap:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .tablist::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;flex:0 0 auto;text-align:left}
+  .pane{padding-top:24px}
+  .pgrid{gap:22px;margin-top:20px}
+  /* tarjetas y listas más compactas */
+  .mito{min-height:0;padding:20px}
+  .mitos{gap:12px}
+  .cols{gap:28px}
+  .labs{gap:40px;margin-top:28px}
+  .lab .ansvg{max-width:340px}
+  .simk{gap:10px}
+  .charts{gap:12px}
+  .dm-f{padding:16px;gap:12px}
+  .dm-cfg{gap:12px} .dm-cfg .fld2{width:calc(50% - 6px)}
+  .agenda{gap:24px}
+  .agout{padding:20px}
+  .seg label span,.seg button{padding:8px 13px}
+  .docs{gap:0}
+  .posts{gap:4px}
+  .gal{grid-template-columns:1fr 1fr;gap:10px}
+  .acc summary{font-size:.95rem}
+  .instr summary{font-size:.95rem}
+  /* ventanas a pantalla completa con cierre accesible */
+  .fclose{width:42px;height:42px}
+  /* barra de administrador compacta */
+  .adminbar{padding:8px 12px;gap:6px}
+  .adminbar > span{font-size:.74rem}
+  .adminbar > div{flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;max-width:100%}
+  .adminbar .btn{padding:7px 11px;font-size:.74rem;flex:0 0 auto}
+  /* botón flotante de WhatsApp */
+  .fab-wa{display:flex;position:fixed;right:16px;bottom:18px;z-index:80;align-items:center;gap:8px;padding:12px 16px;border-radius:99px;background:#1f9d55;color:#fff;font-weight:600;font-size:.88rem;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);text-decoration:none}
+  .fab-wa svg{width:20px;height:20px;fill:#fff}
+  .fab-wa:hover{text-decoration:none;filter:brightness(1.05)}
+  body.is-admin .fab-wa{bottom:96px}
+  footer{padding-bottom:88px}
+}
+@media print{ .fab-wa{display:none!important} }
+
 /* barra superior: evita que el nombre se cruce con el menú */
 .nav-in{gap:28px}.brand{flex-shrink:0}.links{gap:20px;min-width:0}.links a{font-size:.84rem}
 @media(max-width:1320px){ .links{gap:16px} .links a{font-size:.8rem} }
@@ -2642,6 +2707,7 @@ footer{padding:56px 0 40px}
 </nav>
 
 <main id="main"></main>
+<a class="fab-wa" id="fabwa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" style="display:none"></a>
 
 <footer>
   <div class="wrap foot2">
@@ -3403,6 +3469,11 @@ window.copiarEnlace = function(btn, u){
   const url = decodeURIComponent(u);
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { btn.classList.add("ok"); btn.title = "Enlace copiado"; setTimeout(() => btn.classList.remove("ok"), 1600); }).catch(() => prompt("Copie el enlace:", url));
 };
+document.addEventListener("click", e => {
+  const L = document.getElementById("links");
+  if (!L || !L.classList.contains("open")) return;
+  if (e.target.closest("#links a") || (!e.target.closest("#links") && !e.target.closest(".burger"))) L.classList.remove("open");
+});
 const RENDER = {
   hero(s){
     const img = rf(s.imagen), modo = s.fotoModo || "fondo";
@@ -3747,6 +3818,8 @@ function render(){
   document.getElementById("pie").textContent = [g.pie, g.ciudad].filter(Boolean).join(" · ");
   document.getElementById("faviso").textContent = g.aviso || "";
   document.getElementById("navsoc").innerHTML = redesHtml();
+  const fab = document.getElementById("fabwa");
+  if (g.whatsapp) { fab.href = `https://wa.me/${g.whatsapp}?text=${encodeURIComponent("Hola, Dr. Iregui-Parra. Quiero solicitar información para una cita.")}`; fab.innerHTML = ICO.whatsapp + "<span>Agendar</span>"; fab.style.display = ""; } else fab.style.display = "none";
   document.getElementById("footsoc").innerHTML = redesHtml();
   document.getElementById("flinks").innerHTML = (g.enlaces||[]).map(l=>`<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.texto)} ↗</a>`).join("");
   document.querySelectorAll(".agf").forEach(f => agendaUpd(f));
