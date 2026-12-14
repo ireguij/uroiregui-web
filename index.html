@@ -2620,6 +2620,10 @@ footer{padding:56px 0 40px}
 .share svg{width:15px;height:15px;fill:currentColor}
 @media(max-width:860px){ .nav-soc{margin-left:auto} .nav-soc a{width:30px;height:30px} }
 
+/* la barra superior nunca se sobrepone: el menú se ajusta al espacio */
+.links{flex-wrap:nowrap;overflow:hidden}
+@media(max-width:1100px) and (min-width:861px){ .links{gap:12px} .links a{font-size:.76rem} .nav-soc a{width:30px;height:30px} }
+
 /* barra superior: evita que el nombre se cruce con el menú */
 .nav-in{gap:28px}.brand{flex-shrink:0}.links{gap:20px;min-width:0}.links a{font-size:.84rem}
 @media(max-width:1320px){ .links{gap:16px} .links a{font-size:.8rem} }
@@ -2632,10 +2636,6 @@ footer{padding:56px 0 40px}
   <div class="wrap nav-in">
     <a href="#" class="brand" id="brand"></a>
     <div class="links" id="links"></div>
-    <div class="tools adm-only">
-      <button class="tbtn" onclick="exportarPDF('v')" title="Documento A4 vertical">↓ PDF vertical</button>
-      <button class="tbtn" onclick="exportarPDF('h')" title="Presentación 16:9, una sección por página">↓ PDF 16:9</button>
-    </div>
     <div class="soc nav-soc" id="navsoc"></div>
     <button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menú">☰</button>
   </div>
@@ -2700,7 +2700,9 @@ footer{padding:56px 0 40px}
 <!-- BARRA ADMIN -->
 <div class="adminbar" id="adminbar">
   <span>Modo administrador</span>
-  <div style="display:flex;gap:8px">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-w" onclick="exportarPDF('v')" title="Documento A4 vertical">↓ PDF vertical</button>
+    <button class="btn btn-w" onclick="exportarPDF('h')" title="Presentación 16:9, una sección por página">↓ PDF 16:9</button>
     <button class="btn" onclick="abrirPanel()">Editar contenido</button>
     <button class="btn btn-w" onclick="salir()">Cerrar sesión</button>
   </div>
