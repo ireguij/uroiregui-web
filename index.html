@@ -1246,7 +1246,7 @@ const DATOS_INICIALES = {
      "imagen": "",
      "categoria": "Escalas",
      "titulo": "Cuestionarios de síntomas",
-     "texto": "IPSS para síntomas urinarios, ICIQ-UI SF para incontinencia y OAB-V8 para vejiga hiperactiva, con instrucciones para responder.",
+     "texto": "IPSS para síntomas urinarios, ICIQ-UI SF para incontinencia, OAB-V8 para vejiga hiperactiva y SHIM (IIEF-5) para función eréctil, con instrucciones para responder.",
      "detalleTitulo": "",
      "detalle": "",
      "enlace": "#escalas",
@@ -1323,6 +1323,19 @@ const DATOS_INICIALES = {
    "parrafo": "Ocho preguntas sobre cuánto le molestan los síntomas de vejiga hiperactiva en las últimas 4 semanas.",
    "instructivo": "## Qué mide\nCuánto le **molestan** la frecuencia, la urgencia, la nicturia y los escapes por urgencia. No mide cuántas veces ocurren, sino la molestia que causan.\n## Cómo responder\n- Piense en las **últimas 4 semanas**.\n- Para cada síntoma, elija de 0 («nada») a 5 («muchísimo»).\n- Si no tiene el síntoma, elija 0.\n## Cómo interpretar\nEl puntaje va de 0 a 40. Un puntaje de **8 o más** sugiere vejiga hiperactiva y justifica una valoración. No es un diagnóstico.",
    "nota": "Sus respuestas no se guardan en ningún servidor: el cálculo ocurre en su dispositivo. Usted decide si envía el resultado."
+  },
+  {
+   "id": "escala-shim",
+   "tipo": "escala",
+   "visible": true,
+   "menu": "",
+   "continua": "si",
+   "instrumento": "shim",
+   "etiqueta": "Función eréctil",
+   "titulo": "SHIM (IIEF-5) · Salud sexual masculina",
+   "parrafo": "Cinco preguntas sobre la función eréctil en los últimos 6 meses. Ayuda a detectar y graduar la disfunción eréctil.",
+   "instructivo": "## Qué mide\nLa confianza para lograr una erección, la firmeza suficiente para la penetración, la capacidad de mantenerla y la satisfacción con las relaciones sexuales.\n## Cómo responder\n- Piense en los **últimos 6 meses**.\n- Elija la opción que mejor describe lo que le pasa **habitualmente**.\n- Si no tuvo actividad sexual o no intentó tener relaciones, elija la opción **0**. En ese caso el puntaje es menos preciso.\n- Sus respuestas no se guardan en ningún servidor. Usted decide si envía el resultado.\n## Cómo interpretar\nEl puntaje va de 1 a 25. Como orientación:\n- **22 a 25:** sin disfunción eréctil.\n- **17 a 21:** disfunción eréctil leve.\n- **12 a 16:** leve a moderada.\n- **8 a 11:** moderada.\n- **1 a 7:** severa.\nLa disfunción eréctil puede ser una señal temprana de enfermedad cardiovascular, diabetes u otras condiciones. Consulte aunque el puntaje sea leve.",
+   "nota": "Las respuestas se calculan en su dispositivo y no se guardan. El cuestionario es orientativo y no reemplaza la valoración médica."
   },
   {
    "id": "diario",
@@ -2739,6 +2752,17 @@ function migrar(o){
     if (base && ac) ["titulo","parrafo","t1","pubs","t2","confs","t3","edits","t4","premios","mostrar"].forEach(k => ac[k] = clonar(base[k]));
     g.migraciones.cv2026 = true;
   }
+  if (!g.migraciones.shim) {
+    o.secciones = o.secciones || [];
+    if (!o.secciones.some(s => s.tipo === "escala" && s.instrumento === "shim")) {
+      const base = DATOS_INICIALES.secciones.find(s => s.id === "escala-shim");
+      let i = -1; o.secciones.forEach((s,k) => { if (s.tipo === "escala") i = k; });
+      if (base) o.secciones.splice(i < 0 ? o.secciones.length : i + 1, 0, clonar(base));
+    }
+    const pac = o.secciones.find(s => s.id === "pacientes");
+    if (pac && pac.items && pac.items[0] && !/SHIM/.test(pac.items[0].texto||"")) pac.items[0].texto = DATOS_INICIALES.secciones.find(s => s.id === "pacientes").items[0].texto;
+    g.migraciones.shim = true;
+  }
   return o;
 }
 
@@ -2863,7 +2887,7 @@ const TIPOS = {
     nuevo: () => ({ etiqueta:"Galería", titulo:"Galería", parrafo:"", t1:"Fotos", g1:[], t2:"", g2:[], t3:"", g3:[] }) },
   escala: { nombre: "Cuestionario de síntomas",
     campos: [["continua","select","Presentación",[["no","Sección independiente con número"],["si","Unida a la sección anterior"]]],
-      ["instrumento","select","Cuestionario",[["ipss","IPSS · síntomas urinarios"],["iciq","ICIQ-UI SF · incontinencia"],["oab","OAB-V8 · vejiga hiperactiva"]]],
+      ["instrumento","select","Cuestionario",[["ipss","IPSS · síntomas urinarios"],["iciq","ICIQ-UI SF · incontinencia"],["oab","OAB-V8 · vejiga hiperactiva"],["shim","SHIM (IIEF-5) · función eréctil"]]],
       ["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Descripción"],
       ["instructivo","area","Instructivo «Cómo responder» (## título, - viñeta, **negrita**)"],["nota","area","Nota final"]],
     nuevo: () => ({ continua:"no", instrumento:"ipss", etiqueta:"Cuestionario", titulo:"Cuestionario", parrafo:"", instructivo:"", nota:"" }) },
@@ -3153,6 +3177,19 @@ const INSTR = {
       return { tot, sev, barra:null, leyenda:[], extra:"", msg: tot>=8?"Un puntaje de 8 o más sugiere vejiga hiperactiva. Una valoración puede confirmar el diagnóstico y definir el tratamiento.":"Sus molestias están por debajo del umbral habitual. Consulte si los síntomas le afectan.",
         resumen:`OAB-V8 total ${tot}/40 (${sev}).` }; } }
 };
+// SHIM (IIEF-5): 5 ítems, últimos 6 meses
+const FREC_S = [[1,"Casi nunca o nunca"],[2,"Pocas veces (mucho menos de la mitad de las veces)"],[3,"A veces (aproximadamente la mitad de las veces)"],[4,"La mayoría de las veces (mucho más de la mitad)"],[5,"Casi siempre o siempre"]];
+INSTR.shim = { nombre:"SHIM (IIEF-5)", max:25, preguntas: [
+  {t:"Confianza",q:"¿Cómo califica su confianza en poder lograr y mantener una erección?",o:[[1,"Muy baja"],[2,"Baja"],[3,"Moderada"],[4,"Alta"],[5,"Muy alta"]]},
+  {t:"Firmeza",q:"Cuando tuvo erecciones con estimulación sexual, ¿con qué frecuencia fueron lo bastante firmes para la penetración?",o:[[0,"Sin actividad sexual"]].concat(FREC_S)},
+  {t:"Mantenimiento",q:"Durante las relaciones sexuales, ¿con qué frecuencia pudo mantener la erección después de la penetración?",o:[[0,"No intentó tener relaciones sexuales"]].concat(FREC_S)},
+  {t:"Dificultad",q:"Durante las relaciones sexuales, ¿qué tan difícil fue mantener la erección hasta terminar la relación?",o:[[0,"No intentó tener relaciones sexuales"],[1,"Extremadamente difícil"],[2,"Muy difícil"],[3,"Difícil"],[4,"Un poco difícil"],[5,"Sin dificultad"]]},
+  {t:"Satisfacción",q:"Cuando intentó tener relaciones sexuales, ¿con qué frecuencia fueron satisfactorias para usted?",o:[[0,"No intentó tener relaciones sexuales"]].concat(FREC_S)}],
+  calc(r){ const tot = r.reduce((a,b)=>a+(b||0),0), ceros = r.filter(x=>x===0).length;
+    const sev = tot>=22?"Sin disfunción eréctil":tot>=17?"Disfunción eréctil leve":tot>=12?"Leve a moderada":tot>=8?"Moderada":"Severa";
+    return { tot, sev, barra:null, leyenda:[], extra: ceros?`Respondió «sin actividad» en ${ceros} ${ceros===1?"pregunta":"preguntas"}: el puntaje puede subestimar su función real.`:"",
+      msg: tot>=22?"Su puntaje no sugiere disfunción eréctil.":"Su puntaje sugiere disfunción eréctil. Existen tratamientos efectivos. Una valoración permite buscar la causa, incluidas causas cardiovasculares o metabólicas.",
+      resumen:`SHIM (IIEF-5) total ${tot}/25 (${sev}).${ceros?` Respuestas «sin actividad»: ${ceros}.`:""}` }; } };
 function preguntaHtml(q, i){
   const num = `<span class="iqn">${q.g==="q"?"QoL":i+1}</span>`;
   if (q.multi) return `<div class="iqrow multi">${num}<span class="iqt"><b>${esc(q.t)}</b>${esc(q.q)}</span><div class="iqm">${q.multi.map(m=>`<label><input type="checkbox" value="${esc(m)}" onchange="calcEscala(this)"> ${esc(m)}</label>`).join("")}</div></div>`;
