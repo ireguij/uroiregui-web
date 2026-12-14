@@ -78,7 +78,7 @@ const DATOS_INICIALES = {
   ],
   "migraciones": {},
   "correo": "info@uroiregui.com",
-  "linkedin": "https://www.linkedin.com/in/juan-david-iregui-parra-md-7057a1a9",
+  "linkedin": "https://www.linkedin.com/in/juanireguimd",
   "instagram": "https://www.instagram.com/dr.iregui.urologo"
  },
  "secciones": [
@@ -2774,6 +2774,10 @@ function migrar(o){
     if (!g.instagram) g.instagram = DATOS_INICIALES.general.instagram;
     if (Array.isArray(g.enlaces)) g.enlaces = g.enlaces.filter(l => !/instagram/i.test(l.texto||"") && !/instagram\.com/i.test(l.url||""));
     g.migraciones.redes = true;
+  }
+  if (!g.migraciones.redes2) {
+    if (!g.linkedin || /7057a1a9/.test(g.linkedin)) g.linkedin = DATOS_INICIALES.general.linkedin;
+    g.migraciones.redes2 = true;
   }
   if (!g.migraciones.shim) {
     o.secciones = o.secciones || [];
