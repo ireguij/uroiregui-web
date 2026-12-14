@@ -74,14 +74,12 @@ const DATOS_INICIALES = {
    {
     "texto": "Urobienestar",
     "url": "https://urobienestar.org"
-   },
-   {
-    "texto": "Instagram",
-    "url": "https://www.instagram.com/dr.iregui.urologo"
    }
   ],
   "migraciones": {},
-  "correo": "info@uroiregui.com"
+  "correo": "info@uroiregui.com",
+  "linkedin": "https://www.linkedin.com/in/juan-david-iregui-parra-md-7057a1a9",
+  "instagram": "https://www.instagram.com/dr.iregui.urologo"
  },
  "secciones": [
   {
@@ -2605,6 +2603,23 @@ footer{padding:56px 0 40px}
   .hero-grid.izq > .hero-img{order:0;justify-self:center}
 }
 
+/* redes sociales */
+.soc{display:flex;gap:8px;align-items:center}
+.soc a{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--pri);background:var(--tint);transition:background .2s,color .2s}
+.soc a:hover{background:var(--acc);color:#fff;text-decoration:none}
+.soc svg{width:16px;height:16px;fill:currentColor}
+.nav-soc{margin-left:4px}
+.foot-soc{margin-bottom:16px} .foot-soc a{background:rgba(255,255,255,.12);color:#fff} .foot-soc a:hover{background:var(--acc)}
+.ag-soc{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec.alt .ag-soc .soc a{background:var(--tint)}
+.share{display:flex;align-items:center;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.share span{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.share a,.share button{width:34px;height:34px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--pri);cursor:pointer}
+.share a:hover,.share button:hover{background:var(--acc);color:#fff}
+.share button.ok{background:#16a34a;color:#fff}
+.share svg{width:15px;height:15px;fill:currentColor}
+@media(max-width:860px){ .nav-soc{margin-left:auto} .nav-soc a{width:30px;height:30px} }
+
 /* barra superior: evita que el nombre se cruce con el menú */
 .nav-in{gap:28px}.brand{flex-shrink:0}.links{gap:20px;min-width:0}.links a{font-size:.84rem}
 @media(max-width:1320px){ .links{gap:16px} .links a{font-size:.8rem} }
@@ -2621,6 +2636,7 @@ footer{padding:56px 0 40px}
       <button class="tbtn" onclick="exportarPDF('v')" title="Documento A4 vertical">↓ PDF vertical</button>
       <button class="tbtn" onclick="exportarPDF('h')" title="Presentación 16:9, una sección por página">↓ PDF 16:9</button>
     </div>
+    <div class="soc nav-soc" id="navsoc"></div>
     <button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menú">☰</button>
   </div>
 </nav>
@@ -2631,6 +2647,7 @@ footer{padding:56px 0 40px}
   <div class="wrap foot2">
     <img src="logo-oscuro.jpg" alt="Juan Iregui-Parra, MD, MSc" class="flogo">
     <div class="fcol">
+      <div class="soc foot-soc" id="footsoc"></div>
       <div class="flinks2" id="flinks"></div>
       <p class="faviso" id="faviso"></p>
       <div class="fbot"><span id="pie"></span><button class="admin-link" onclick="abrirLogin()">Acceso administrador</button></div>
@@ -2751,6 +2768,12 @@ function migrar(o){
     const ac = (o.secciones||[]).find(s => s.tipo === "pubs");
     if (base && ac) ["titulo","parrafo","t1","pubs","t2","confs","t3","edits","t4","premios","mostrar"].forEach(k => ac[k] = clonar(base[k]));
     g.migraciones.cv2026 = true;
+  }
+  if (!g.migraciones.redes) {
+    if (!g.linkedin) g.linkedin = DATOS_INICIALES.general.linkedin;
+    if (!g.instagram) g.instagram = DATOS_INICIALES.general.instagram;
+    if (Array.isArray(g.enlaces)) g.enlaces = g.enlaces.filter(l => !/instagram/i.test(l.texto||"") && !/instagram\.com/i.test(l.url||""));
+    g.migraciones.redes = true;
   }
   if (!g.migraciones.shim) {
     o.secciones = o.secciones || [];
@@ -3088,7 +3111,8 @@ function htmlBlog(b){
     ${rf(b.imagen)?frame(b.imagen,"f-16x10",b.titulo):""}
     ${(b.resumen||[]).length?`<div class="fsec"><h4>Puntos clave</h4><ul>${b.resumen.map(x=>`<li>${tx(x)}</li>`).join("")}</ul></div>`:""}
     <div class="bbody">${parr.map(p=>`<p>${tx(p)}</p>`).join("")}</div>
-    ${b.referencia?`<p class="bref">Referencia: ${tx(b.referencia)}</p>`:""}`;
+    ${b.referencia?`<p class="bref">Referencia: ${tx(b.referencia)}</p>`:""}
+    ${compartirHtml("#blog-" + slug(b.titulo), b.titulo)}`;
 }
 // ---------- markdown mínimo para guías e instructivos ----------
 function md(t){
@@ -3121,6 +3145,7 @@ function htmlDoc(d){
   return `<div class="eb bcat">${esc(d.categoria||"")}</div><h3 class="btit">${tx(d.titulo)}</h3>
     <div class="bmeta">Juan David Iregui Parra, MD, MSc · Urología</div>
     <div class="md doc-md">${md(d.contenido)}</div>
+    ${compartirHtml("#doc-" + slug(d.titulo), d.titulo)}
     <div class="btns no-print"><button class="btn" onclick="imprimirFicha()">Imprimir</button>${d.url?`<a class="lnk" href="${esc(d.url)}" target="_blank" rel="noopener">Descargar PDF →</a>`:""}</div>`;
 }
 window.imprimirFicha = function(){
@@ -3348,6 +3373,30 @@ window.dmPrint = function(btn){
   window.addEventListener("afterprint", fin); window.print(); setTimeout(fin, 1500);
 };
 function dmInit(){ document.querySelectorAll(".dm").forEach(b => { dmPintar(b); const r = b.querySelector("input[name=dmt]:checked"); if (r) dmTipo(r); }); }
+// ---------- redes sociales ----------
+const ICO = {
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0 4.86a4.94 4.94 0 1 0 0 9.88 4.94 4.94 0 0 0 0-9.88zm0 8.15a3.21 3.21 0 1 1 0-6.42 3.21 3.21 0 0 1 0 6.42zm5.14-9.5a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 1 1 8.33 4.6zm8.35-18.15A11.75 11.75 0 0 0 1.96 17.8L.3 23.86l6.2-1.63a11.73 11.73 0 0 0 5.54 1.41h.01A11.76 11.76 0 0 0 20.4 3.65z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zm-2.8 5.7a4 4 0 0 1-2.9-6.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2 2 0 0 0 2.9 2.9l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a4 4 0 0 1-2.9 1.1zm8.5-7.6a1 1 0 0 1-.7-1.7l2.1-2.1a2 2 0 0 0-2.9-2.9l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a4 4 0 0 1 5.7 5.7l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg>'
+};
+function redesHtml(){
+  const g = DATA.general || {}, r = [];
+  if (g.linkedin) r.push(`<a href="${esc(g.linkedin)}" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn">${ICO.linkedin}</a>`);
+  if (g.instagram) r.push(`<a href="${esc(g.instagram)}" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram">${ICO.instagram}</a>`);
+  return r.join("");
+}
+function compartirHtml(hash, titulo){
+  const url = location.origin + location.pathname + hash, t = titulo || document.title;
+  return `<div class="share no-print"><span>Compartir</span>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn" title="LinkedIn">${ICO.linkedin}</a>
+    <a href="https://wa.me/?text=${encodeURIComponent(t + " " + url)}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" title="WhatsApp">${ICO.whatsapp}</a>
+    <button onclick="copiarEnlace(this,'${encodeURIComponent(url)}')" aria-label="Copiar enlace" title="Copiar enlace">${ICO.link}</button></div>`;
+}
+window.copiarEnlace = function(btn, u){
+  const url = decodeURIComponent(u);
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { btn.classList.add("ok"); btn.title = "Enlace copiado"; setTimeout(() => btn.classList.remove("ok"), 1600); }).catch(() => prompt("Copie el enlace:", url));
+};
 const RENDER = {
   hero(s){
     const img = rf(s.imagen), modo = s.fotoModo || "fondo";
@@ -3654,7 +3703,8 @@ const RENDER = {
       <div class="agout"><span class="lbl">Mensaje</span><pre class="ag-prev"></pre>
         <div class="btns"><a class="btn ag-wa" target="_blank" rel="noopener"${wa?"":` style="display:none"`}>Enviar por WhatsApp</a><button class="lnk agcopy" onclick="agendaCopiar(this)">Copiar texto</button></div>
         ${!wa?`<p class="hint2 adm-only">Configure el número de WhatsApp en Ajustes del panel para activar el botón.</p>`:""}
-        ${s.aviso?`<p class="hint2">${tx(s.aviso)}</p>`:""}</div></div>
+        ${s.aviso?`<p class="hint2">${tx(s.aviso)}</p>`:""}
+        ${redesHtml()?`<div class="ag-soc"><span class="lbl">Sígame en redes</span><div class="soc">${redesHtml()}</div></div>`:""}</div></div>
       <div class="print-only"><p>${sedes.map(esc).join(" · ")}</p></div>`;
   },
   contacto(s,n){
@@ -3690,6 +3740,8 @@ function render(){
   }).join("");
   document.getElementById("pie").textContent = [g.pie, g.ciudad].filter(Boolean).join(" · ");
   document.getElementById("faviso").textContent = g.aviso || "";
+  document.getElementById("navsoc").innerHTML = redesHtml();
+  document.getElementById("footsoc").innerHTML = redesHtml();
   document.getElementById("flinks").innerHTML = (g.enlaces||[]).map(l=>`<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.texto)} ↗</a>`).join("");
   document.querySelectorAll(".agf").forEach(f => agendaUpd(f));
   simInit(); dmInit();
@@ -3912,6 +3964,8 @@ function pintarEditor(){
       ${cText("general.pie","Texto del pie de página",g.pie)}
       ${cArea("general.aviso","Aviso legal del pie",g.aviso)}
       ${cLinks("general.enlaces","Enlaces del pie (Texto | URL, uno por línea)",g.enlaces)}
+      <div class="sep">Redes sociales</div>
+      <div class="grid2">${cText("general.linkedin","LinkedIn (dirección completa)",g.linkedin)}${cText("general.instagram","Instagram (dirección completa)",g.instagram)}</div>
       <div class="sep">Citas</div>
       ${cText("general.correo","Correo para recibir cuestionarios y diarios miccionales de los pacientes",g.correo)}
       ${cText("general.whatsapp","Número de WhatsApp para citas (solo números, con indicativo; ej.: 573001234567)",g.whatsapp)}`;
