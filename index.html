@@ -3609,7 +3609,7 @@ function mostrarPagina(id, alInicio){
   PAG_ACTUAL = id;
   const pg = pags.find(p => p.dataset.pag === id), v = document.querySelector(".hvid");
   if (v) { if (pg && pg.contains(v)) { if (v.paused && v.dataset.pausado !== "1") { const pr = v.play(); if (pr && pr.catch) pr.catch(()=>{}); } } else v.pause(); }
-  if (cambio && alInicio) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  if (cambio && alInicio) { const html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = "auto"; window.scrollTo(0, 0); html.style.scrollBehavior = prev; }
   const t = pg && pg.querySelector("h1, h2"); if (cambio) document.title = (id === pags[0].dataset.pag ? "" : ((paginas().find(p=>p.url===id)||{}).texto + " · ")) + "Juan David Iregui Parra, MD, MSc";
 }
 function paginaDeSeccion(secId){
