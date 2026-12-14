@@ -2571,6 +2571,27 @@ footer{padding:56px 0 40px}
 @media(max-width:700px){ .pr{grid-template-columns:1fr;gap:4px} }
 @media print{ .prl.corta .px{display:grid!important} }
 
+/* retrato: marco, ubicación y tamaño */
+.f-sq{aspect-ratio:1/1;border-radius:10px}
+.hero-img.ret.r-redondo .frame{border-radius:50%}
+.hero-img.ret.e-arriba img{object-position:center 22%}
+.hero-img.ret.e-centro img{object-position:center 50%}
+.hero-img.ret.e-abajo img{object-position:center 78%}
+.hero-img.ret.t-grande{width:min(100%,400px)} .hero-img.ret.t-mediano{width:min(100%,300px)} .hero-img.ret.t-pequeno{width:min(100%,210px)}
+.hero-img.ret.inl{justify-self:auto;margin:0 0 24px}
+.hero-img.ret.inl.t-grande{width:180px} .hero-img.ret.inl.t-mediano{width:140px} .hero-img.ret.inl.t-pequeno{width:104px}
+.hero-btns + .hero-img.ret.inl, .hero-img.ret.inl:last-child{margin:28px 0 0}
+.hero-img.ret.inl .frame{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 18px 40px -20px rgba(0,0,0,.6)}
+.hero-grid.izq{grid-template-columns:1fr 1.35fr}
+.hero-grid.izq > .hero-img{order:-1;justify-self:start}
+/* encuadre del video */
+.vp-izquierda .hvid{object-position:20% center} .vp-derecha .hvid{object-position:80% center} .vp-centro .hvid{object-position:center}
+.hero-vid.grad-der::before{background:linear-gradient(270deg,rgba(8,15,30,.8) 0%,rgba(8,15,30,.5) 50%,rgba(8,15,30,.15) 100%),linear-gradient(180deg,rgba(8,15,30,0) 45%,rgba(8,15,30,.7) 100%)}
+@media(max-width:860px){
+  .hero-grid.izq{grid-template-columns:1fr}
+  .hero-grid.izq > .hero-img{order:0;justify-self:center}
+}
+
 /* barra superior: evita que el nombre se cruce con el menú */
 .nav-in{gap:28px}.brand{flex-shrink:0}.links{gap:20px;min-width:0}.links a{font-size:.84rem}
 @media(max-width:1320px){ .links{gap:16px} .links a{font-size:.8rem} }
@@ -2727,7 +2748,12 @@ const TIPOS = {
     campos: [["etiqueta","text","Línea superior"],["titulo","area","Título principal"],["texto","area","Texto"],["chips","lines","Procedimientos destacados (uno por línea)"],
       ["botones","items","Botones",[["texto","text","Texto"],["url","text","Enlace"]]],
       ["stats","items","Cifras",[["valor","text","Valor"],["label","text","Descripción"]]],
-      ["retrato","img","Retrato vertical (al lado del título)","f-4x5"],["videoFondo","text","Video de fondo · computador (archivo MP4 horizontal)"],["videoFondoMovil","text","Video de fondo · celular (archivo MP4 vertical, opcional)"],["videoPoster","text","Imagen mientras carga el video (archivo JPG)"],["videoBienvenida","text","Video de bienvenida (enlace de YouTube, opcional)"],["imagen","img","Foto horizontal (opcional)","f-16x9"],
+      ["retrato","img","Su foto (retrato)","f-4x5"],
+      ["retratoForma","select","Marco de su foto",[["rect","Rectangular (vertical)"],["cuadrado","Cuadrado"],["redondo","Redondo"]]],
+      ["retratoPos","select","Ubicación de su foto",[["derecha","A la derecha del texto"],["izquierda","A la izquierda del texto"],["arriba","Arriba del título, pequeña"],["abajo","Debajo de los botones, pequeña"]]],
+      ["retratoTam","select","Tamaño de su foto",[["grande","Grande"],["mediano","Mediano"],["pequeno","Pequeño"]]],
+      ["retratoEnc","select","Encuadre de la cara dentro del marco",[["arriba","Más arriba"],["centro","Centrado"],["abajo","Más abajo"]]],["videoFondo","text","Video de fondo · computador (archivo MP4 horizontal)"],["videoFondoMovil","text","Video de fondo · celular (archivo MP4 vertical, opcional)"],["videoPoster","text","Imagen mientras carga el video (archivo JPG)"],
+      ["videoPos","select","Encuadre del video de fondo",[["centro","Centrado"],["izquierda","Mostrar más el lado izquierdo"],["derecha","Mostrar más el lado derecho"]]],["videoBienvenida","text","Video de bienvenida (enlace de YouTube, opcional)"],["imagen","img","Foto horizontal (opcional)","f-16x9"],
       ["fotoModo","select","Ubicación de la foto",[["fondo","De fondo, a pantalla completa"],["debajo","Debajo del título, a todo el ancho"],["lado","Al lado del título"]]]],
     nuevo: () => ({ etiqueta:"", titulo:"Nuevo título", texto:"", chips:[], botones:[], stats:[], imagen:"", fotoModo:"fondo" }) },
   texto: { nombre: "Texto con puntos numerados",
@@ -3289,15 +3315,20 @@ const RENDER = {
   hero(s){
     const img = rf(s.imagen), modo = s.fotoModo || "fondo";
     const ret = rf(s.retrato);
-    const lado = ret || (img && modo === "lado"), debajo = !ret && img && modo === "debajo";
-    return `<div class="hero-grid ${lado?"":"solo"}"><div>
+    const rpos = s.retratoPos || "derecha", enLinea = ret && (rpos === "arriba" || rpos === "abajo");
+    const rcls = `ret r-${s.retratoForma||"rect"} t-${s.retratoTam||"grande"} e-${s.retratoEnc||"arriba"}`;
+    const rfig = ret ? `<div class="hero-img ${rcls}${enLinea?" inl":""}">${frame(s.retrato, (s.retratoForma||"rect")==="rect" ? "f-4x5" : "f-sq", s.titulo)}</div>` : "";
+    const lado = (ret && !enLinea) || (!ret && img && modo === "lado"), debajo = !ret && img && modo === "debajo";
+    return `<div class="hero-grid ${lado?"":"solo"}${ret && rpos==="izquierda"?" izq":""}"><div>
+        ${ret && rpos === "arriba" ? rfig : ""}
         ${s.etiqueta ? `<div class="eb">${esc(s.etiqueta)}</div>` : ""}
         <h1>${esc(s.titulo)}</h1>
         ${s.texto ? `<p class="lead">${tx(s.texto)}</p>` : ""}
         ${(s.chips||[]).length ? `<div class="tags">${s.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>` : ""}
         ${botones(s.botones)}
         ${ytId(s.videoBienvenida)?`<button class="vbtn" onclick="abrirVideo('${ytId(s.videoBienvenida)}')"><span>▶</span>Ver video de bienvenida</button>`:""}
-      </div>${lado ? `<div class="hero-img${ret?" ret":""}">${ret ? frame(s.retrato,"f-4x5",s.titulo) : frame(s.imagen,"f-16x9","")}</div>` : ""}</div>
+        ${ret && rpos === "abajo" ? rfig : ""}
+      </div>${lado ? (ret ? rfig : `<div class="hero-img">${frame(s.imagen,"f-16x9","")}</div>`) : ""}</div>
       ${debajo ? `<div class="hero-wide">${frame(s.imagen,"f-16x9","Equipo")}</div>` : ""}
       ${cifras(s.stats)}`;
   },
@@ -3612,7 +3643,7 @@ function render(){
       const img = rf(s.imagen), fondo = img && !rf(s.retrato) && (s.fotoModo || "fondo") === "fondo";
       const vid = String(s.videoFondo||"").trim();
       const vm = String(s.videoFondoMovil||"").trim(), pos = s.videoPoster || img || "";
-      if (vid) return `<section class="sec hero hero-foto hero-vid" id="${esc(s.id)}"${pos?` style="--foto:url('${esc(pos)}')"`:""}><video class="hvid" autoplay muted loop playsinline preload="metadata"${pos?` poster="${esc(pos)}"`:""} aria-hidden="true">${vm?`<source src="${esc(vm)}" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">`:""}<source src="${esc(vid)}" type="video/mp4"></video><div class="wrap">${fn(s,0)}</div></section>`;
+      if (vid) return `<section class="sec hero hero-foto hero-vid vp-${esc(s.videoPos||"centro")}${rf(s.retrato) && s.retratoPos==="izquierda" ? " grad-der" : ""}" id="${esc(s.id)}"${pos?` style="--foto:url('${esc(pos)}')"`:""}><video class="hvid" autoplay muted loop playsinline preload="metadata"${pos?` poster="${esc(pos)}"`:""} aria-hidden="true">${vm?`<source src="${esc(vm)}" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">`:""}<source src="${esc(vid)}" type="video/mp4"></video><div class="wrap">${fn(s,0)}</div></section>`;
       return `<section class="sec hero ${fondo?"hero-foto":""}" id="${esc(s.id)}"${fondo?` style="--foto:url('${img}')"`:""}><div class="wrap">${fn(s,0)}</div></section>`;
     }
     if (seccionVacia(s)) return "";
